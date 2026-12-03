@@ -10,6 +10,10 @@
     <string name="chk_recordarme">Recordarme</string>
     <string name="btn_ingresar">Ingresar</string>
     <string name="txt_ir_a_registro">¿No tienes cuenta? Regístrate</string>
+    <string name="error_correo_vacio">Debes ingresar un correo</string>
+    <string name="error_correo_invalido">El correo no es válido</string>
+    <string name="error_clave_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="toast_bienvenida_login">Bienvenido, %1$s</string>
 
     <!-- Registro -->
     <string name="titulo_registro">Crear cuenta</string>
