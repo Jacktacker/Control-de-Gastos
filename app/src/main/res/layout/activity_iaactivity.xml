@@ -30,6 +30,7 @@
             android:layout_height="48dp"
             android:background="@android:color/transparent"
             android:contentDescription="@string/desc_btn_volver"
+            android:onClick="btnVolverIAOnClick"
             android:src="@android:drawable/ic_menu_close_clear_cancel"
             app:tint="@color/texto_secundario" />
     </LinearLayout>
@@ -74,6 +75,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="12dp"
+        android:onClick="btnConsultarIAOnClick"
         android:text="@string/btn_consultar_ia" />
 
     <TextView
