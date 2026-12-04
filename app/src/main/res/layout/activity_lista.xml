@@ -30,6 +30,7 @@
             android:layout_height="48dp"
             android:background="@android:color/transparent"
             android:contentDescription="@string/desc_btn_ia"
+            android:onClick="btnIAOnClick"
             android:src="@android:drawable/star_big_on"
             app:tint="@color/primario" />
 
@@ -39,6 +40,7 @@
             android:layout_height="48dp"
             android:background="@android:color/transparent"
             android:contentDescription="@string/desc_btn_agregar"
+            android:onClick="btnAgregarOnClick"
             android:src="@android:drawable/ic_input_add"
             app:tint="@color/primario" />
 
@@ -48,6 +50,7 @@
             android:layout_height="48dp"
             android:background="@android:color/transparent"
             android:contentDescription="@string/desc_btn_salir"
+            android:onClick="btnSalirOnClick"
             android:src="@android:drawable/ic_menu_close_clear_cancel"
             app:tint="@color/peligro" />
     </LinearLayout>
@@ -110,6 +113,7 @@
                 android:background="@drawable/bg_tarjeta"
                 android:gravity="center_vertical"
                 android:minHeight="64dp"
+                android:onClick="abrirDetalleOnClick"
                 android:orientation="horizontal"
                 android:padding="12dp">
 
@@ -163,6 +167,7 @@
                 android:background="@drawable/bg_tarjeta"
                 android:gravity="center_vertical"
                 android:minHeight="64dp"
+                android:onClick="abrirDetalleOnClick"
                 android:orientation="horizontal"
                 android:padding="12dp">
 
@@ -216,6 +221,7 @@
                 android:background="@drawable/bg_tarjeta"
                 android:gravity="center_vertical"
                 android:minHeight="64dp"
+                android:onClick="abrirDetalleOnClick"
                 android:orientation="horizontal"
                 android:padding="12dp">
 
@@ -269,6 +275,7 @@
                 android:background="@drawable/bg_tarjeta"
                 android:gravity="center_vertical"
                 android:minHeight="64dp"
+                android:onClick="abrirDetalleOnClick"
                 android:orientation="horizontal"
                 android:padding="12dp">
 
@@ -322,6 +329,7 @@
                 android:background="@drawable/bg_tarjeta"
                 android:gravity="center_vertical"
                 android:minHeight="64dp"
+                android:onClick="abrirDetalleOnClick"
                 android:orientation="horizontal"
                 android:padding="12dp">
 

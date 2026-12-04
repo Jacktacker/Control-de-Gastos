@@ -34,6 +34,7 @@
                 android:layout_height="48dp"
                 android:background="@android:color/transparent"
                 android:contentDescription="@string/desc_btn_volver"
+                android:onClick="btnVolverDetalleOnClick"
                 android:src="@android:drawable/ic_menu_close_clear_cancel"
                 app:tint="@color/texto_secundario" />
         </LinearLayout>
@@ -137,6 +138,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:onClick="btnEditarDetalleOnClick"
             android:text="@string/btn_editar_gasto" />
 
         <Button
@@ -146,6 +148,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="16dp"
+            android:onClick="btnEliminarDetalleOnClick"
             android:text="@string/btn_eliminar_gasto"
             android:textColor="@color/sobre_peligro"
             app:backgroundTint="@color/peligro" />

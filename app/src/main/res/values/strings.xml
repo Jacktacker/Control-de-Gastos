@@ -82,6 +82,11 @@
     <string name="sw_gasto_recurrente">Marcar como gasto recurrente</string>
     <string name="btn_editar_gasto">Editar gasto</string>
     <string name="btn_eliminar_gasto">Eliminar gasto</string>
+    <string name="detalle_categoria_formato">Categoría: %1$s</string>
+    <string name="detalle_fecha_formato">Fecha: %1$s</string>
+    <string name="detalle_monto_formato">-$%1$s</string>
+    <string name="toast_editando_gasto">Editando gasto: %1$s</string>
+    <string name="toast_gasto_eliminado">Gasto eliminado</string>
 
     <!-- IA -->
     <string name="titulo_ia">Asistente IA</string>
