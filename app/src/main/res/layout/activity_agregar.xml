@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -13,14 +14,32 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <TextView
-            android:id="@+id/txtTituloAgregar"
-            style="@style/TituloPantalla"
-            android:layout_width="wrap_content"
+        <!-- Encabezado con botón volver -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="20dp"
-            android:text="@string/titulo_agregar" />
+            android:layout_marginBottom="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtTituloAgregar"
+                style="@style/TituloPantalla"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/titulo_agregar" />
+
+            <ImageButton
+                android:id="@+id/btnVolverAgregar"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/desc_btn_volver"
+                android:onClick="btnVolverAgregarOnClick"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                app:tint="@color/texto_secundario" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -30,37 +49,44 @@
             android:padding="20dp">
 
             <EditText
-                android:id="@+id/edtMontoAgregar"
-                style="@style/CampoTexto"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/hint_monto"
-                android:importantForAutofill="no"
-                android:inputType="number"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <EditText
                 android:id="@+id/edtComercioAgregar"
                 style="@style/CampoTexto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
                 android:hint="@string/hint_comercio"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:textSize="16sp" />
 
             <EditText
-                android:id="@+id/edtCategoriaAgregar"
+                android:id="@+id/edtMontoAgregar"
                 style="@style/CampoTexto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="@string/hint_categoria"
+                android:hint="@string/hint_monto"
                 android:importantForAutofill="no"
-                android:inputType="textCapSentences"
-                android:textSize="16sp" />
+                android:inputType="number"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtLabelCategoriaAgregar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/label_categoria_agregar"
+                android:textColor="@color/texto_secundario"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spnCategoriaAgregar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:entries="@array/categorias_gasto"
+                android:minHeight="48dp" />
 
             <EditText
                 android:id="@+id/edtFechaAgregar"
@@ -94,6 +120,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:onClick="btnGuardarGastoOnClick"
             android:text="@string/btn_guardar_gasto" />
 
     </LinearLayout>

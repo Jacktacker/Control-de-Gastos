@@ -67,6 +67,10 @@
     <string name="hint_fecha">Fecha (DD/MM/AAAA)</string>
     <string name="hint_descripcion">Descripción o notas adicionales</string>
     <string name="btn_guardar_gasto">Guardar Gasto</string>
+    <string name="label_categoria_agregar">Categoría</string>
+    <string name="error_comercio_vacio">Debes escribir el comercio o título del gasto</string>
+    <string name="error_monto_vacio">Debes ingresar el monto del gasto</string>
+    <string name="toast_gasto_registrado">%1$s: %2$s ($%3$s)</string>
 
     <!-- Detalle -->
     <string name="desc_btn_volver">Volver a la lista</string>

@@ -1,6 +1,10 @@
 package com.example.controldegastos
 
 import android.os.Bundle
+import android.view.View
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -16,5 +20,36 @@ class AgregarActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    fun btnVolverAgregarOnClick(view: View) {
+        finish()
+    }
+
+    fun btnGuardarGastoOnClick(view: View) {
+        val edtComercio = findViewById<EditText>(R.id.edtComercioAgregar)
+        val edtMonto = findViewById<EditText>(R.id.edtMontoAgregar)
+        val spnCategoria = findViewById<Spinner>(R.id.spnCategoriaAgregar)
+
+        val comercio = edtComercio.text.toString().trim()
+        val monto = edtMonto.text.toString().trim()
+        val categoria = spnCategoria.selectedItem.toString()
+
+        if (comercio.isEmpty()) {
+            edtComercio.error = getString(R.string.error_comercio_vacio)
+            edtComercio.requestFocus()
+            return
+        }
+        if (monto.isEmpty()) {
+            edtMonto.error = getString(R.string.error_monto_vacio)
+            edtMonto.requestFocus()
+            return
+        }
+
+        Toast.makeText(
+            this,
+            getString(R.string.toast_gasto_registrado, categoria, comercio, monto),
+            Toast.LENGTH_LONG
+        ).show()
     }
 }

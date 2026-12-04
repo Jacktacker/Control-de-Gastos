@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="categorias_gasto">
+        <item>Alimentación</item>
+        <item>Transporte</item>
+        <item>Servicios</item>
+        <item>Salud</item>
+        <item>Hogar</item>
+        <item>Entretenimiento</item>
+        <item>Otros</item>
+    </string-array>
+
     <string-array name="tipos_consulta_ia">
         <item>Consejos para ahorrar</item>
         <item>Resumen de mis gastos</item>
