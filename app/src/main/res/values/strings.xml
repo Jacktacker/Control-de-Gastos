@@ -29,6 +29,10 @@
     <string name="chk_terminos">Acepto los términos y condiciones</string>
     <string name="btn_crear_cuenta">Crear cuenta</string>
     <string name="txt_ir_al_login">¿Ya tienes cuenta? Ingresa</string>
+    <string name="error_nombre_vacio">Debes escribir tu nombre</string>
+    <string name="error_claves_distintas">Las contraseñas no coinciden</string>
+    <string name="error_terminos_sin_marcar">Debes aceptar los términos y condiciones</string>
+    <string name="toast_cuenta_creada">Cuenta creada, %1$s. Objetivo: %2$s</string>
 
     <!-- Lista -->
     <string name="titulo_lista">Mis Gastos</string>
