@@ -58,6 +58,10 @@
     <string name="gasto_5_titulo">Farmacia y botiquín</string>
     <string name="gasto_5_detalle">Salud • 12 nov</string>
     <string name="gasto_5_monto">-$34.000</string>
+    <string name="btn_sumar_monto">+1000</string>
+    <string name="item_categoria_fecha_formato">%1$s • %2$s</string>
+    <string name="item_monto_formato">-$%1$s</string>
+    <string name="resumen_monto_formato">$%1$s</string>
 
     <!-- Agregar -->
     <string name="titulo_agregar">Nuevo Gasto</string>
