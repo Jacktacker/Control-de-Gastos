@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,15 +46,26 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(
-            this,
-            getString(R.string.toast_bienvenida_login, correo),
-            Toast.LENGTH_SHORT
-        ).show()
-
-        val intent = Intent(this, ListaActivity::class.java)
-        startActivity(intent)
-        finish()
+        val auth = FirebaseAuth.getInstance()
+        auth.signInWithEmailAndPassword(correo, clave)
+            .addOnCompleteListener(this) { resultado ->
+                if (resultado.isSuccessful) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.toast_bienvenida_login, correo),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    val intent = Intent(this, ListaActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.error_login_incorrecto),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 
     fun txtIrARegistroOnClick(view: View) {
