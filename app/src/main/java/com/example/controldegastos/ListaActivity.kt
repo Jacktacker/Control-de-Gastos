@@ -10,6 +10,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -68,6 +69,7 @@ class ListaActivity : AppCompatActivity() {
     }
 
     fun btnSalirOnClick(view: View) {
+        FirebaseAuth.getInstance().signOut()
         val intent = Intent(this, MainActivity::class.java)
         startActivity(intent)
         finish()
