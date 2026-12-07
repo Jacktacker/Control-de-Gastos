@@ -12,6 +12,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 
 class RegistroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,11 +80,27 @@ class RegistroActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(
-            this,
-            getString(R.string.toast_cuenta_creada, nombre, objetivo),
-            Toast.LENGTH_LONG
-        ).show()
-        finish()
+        val auth = FirebaseAuth.getInstance()
+        auth.createUserWithEmailAndPassword(correo, clave)
+            .addOnCompleteListener(this) { resultado ->
+                if (resultado.isSuccessful) {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.toast_cuenta_creada, nombre, objetivo),
+                        Toast.LENGTH_LONG
+                    ).show()
+                    auth.signOut()
+                    finish()
+                } else if (resultado.exception is FirebaseAuthUserCollisionException) {
+                    edtCorreo.error = getString(R.string.error_correo_duplicado)
+                    edtCorreo.requestFocus()
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.error_crear_cuenta, resultado.exception?.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 }

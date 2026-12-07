@@ -33,6 +33,8 @@
     <string name="error_claves_distintas">Las contraseñas no coinciden</string>
     <string name="error_terminos_sin_marcar">Debes aceptar los términos y condiciones</string>
     <string name="toast_cuenta_creada">Cuenta creada, %1$s. Objetivo: %2$s</string>
+    <string name="error_correo_duplicado">Este correo ya tiene una cuenta</string>
+    <string name="error_crear_cuenta">No se pudo crear la cuenta: %1$s</string>
 
     <!-- Lista -->
     <string name="titulo_lista">Mis Gastos</string>
