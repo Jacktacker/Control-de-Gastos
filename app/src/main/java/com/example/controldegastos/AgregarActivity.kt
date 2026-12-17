@@ -31,24 +31,30 @@ class AgregarActivity : AppCompatActivity() {
         val edtMonto = findViewById<EditText>(R.id.edtMontoAgregar)
         val spnCategoria = findViewById<Spinner>(R.id.spnCategoriaAgregar)
 
-        val comercio = edtComercio.text.toString().trim()
-        val monto = edtMonto.text.toString().trim()
+        val descripcion = edtComercio.text.toString().trim()
+        val montoTexto = edtMonto.text.toString().trim()
         val categoria = spnCategoria.selectedItem.toString()
 
-        if (comercio.isEmpty()) {
+        if (descripcion.isEmpty()) {
             edtComercio.error = getString(R.string.error_comercio_vacio)
             edtComercio.requestFocus()
             return
         }
-        if (monto.isEmpty()) {
+        if (montoTexto.isEmpty()) {
             edtMonto.error = getString(R.string.error_monto_vacio)
+            edtMonto.requestFocus()
+            return
+        }
+        val monto = montoTexto.toIntOrNull()
+        if (monto == null || monto <= 0) {
+            edtMonto.error = getString(R.string.error_monto_invalido)
             edtMonto.requestFocus()
             return
         }
 
         Toast.makeText(
             this,
-            getString(R.string.toast_gasto_registrado, categoria, comercio, monto),
+            getString(R.string.toast_gasto_registrado, categoria, descripcion, monto.toString()),
             Toast.LENGTH_LONG
         ).show()
     }

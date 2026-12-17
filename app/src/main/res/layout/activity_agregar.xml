@@ -123,5 +123,15 @@
             android:onClick="btnGuardarGastoOnClick"
             android:text="@string/btn_guardar_gasto" />
 
+        <Button
+            android:id="@+id/btnCancelarGasto"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="48dp"
+            android:onClick="btnVolverAgregarOnClick"
+            android:text="@string/btn_cancelar_gasto" />
+
     </LinearLayout>
 </ScrollView>

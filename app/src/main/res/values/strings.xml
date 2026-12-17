@@ -77,6 +77,10 @@
     <string name="label_categoria_agregar">Categoría</string>
     <string name="error_comercio_vacio">Debes escribir el comercio o título del gasto</string>
     <string name="error_monto_vacio">Debes ingresar el monto del gasto</string>
+    <string name="error_monto_invalido">Ingresa un monto numérico válido mayor a 0</string>
+    <string name="btn_cancelar_gasto">Cancelar</string>
+    <string name="toast_gasto_guardado">Gasto guardado</string>
+    <string name="error_guardar_gasto">No se pudo guardar: %1$s</string>
     <string name="toast_gasto_registrado">%1$s: %2$s ($%3$s)</string>
 
     <!-- Detalle -->
