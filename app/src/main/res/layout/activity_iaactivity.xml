@@ -104,9 +104,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="16dp"
-            android:text="@string/ejemplo_respuesta_ia"
             android:textColor="@color/texto_principal"
-            android:textSize="15sp" />
+            android:textSize="15sp"
+            tools:text="@string/ejemplo_respuesta_ia" />
     </ScrollView>
 
 </LinearLayout>

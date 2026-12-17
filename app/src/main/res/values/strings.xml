@@ -115,4 +115,12 @@
     <string name="error_consulta_ia_vacia">Escribe tu consulta sobre tus gastos</string>
     <string name="respuesta_ia_generada">Análisis IA (%1$s)\n\nConsulta: %2$s\n\nRecomendación de ejemplo:\n1. Revisa tus categorías con mayor gasto este mes.\n2. Establece un límite semanal para evitar gastos hormiga.\n3. Reserva al menos un 10%% de tu presupuesto mensual para ahorro.</string>
 
+    <!-- Gemini -->
+    <string name="ia_modelo" translatable="false">gemini-3.5-flash-lite</string>
+    <string name="ia_leyendo">Leyendo tus gastos guardados…</string>
+    <string name="ia_pensando">Gemini está analizando tus gastos…</string>
+    <string name="ia_sin_gastos">Aún no tienes gastos guardados. Agrega algunos desde la lista para recibir consejos.</string>
+    <string name="ia_error">No se pudo generar la respuesta: %1$s</string>
+    <string name="ia_instruccion">Eres un asistente financiero respetuoso para la app Control de Gastos. La persona consulta lo siguiente: %1$s.\n\nEstos son sus gastos guardados:\n%2$s\nUsa SOLO los gastos de esa lista y menciónalos por su nombre. Explica en qué se fue el dinero y entrega un consejo práctico para mejorar su presupuesto. Responde en español, con lenguaje respetuoso y sin asteriscos ni formato Markdown.</string>
+
 </resources>
