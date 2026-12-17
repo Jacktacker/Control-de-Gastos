@@ -65,6 +65,8 @@
     <string name="item_categoria_fecha_formato">%1$s • %2$s</string>
     <string name="item_monto_formato">-$%1$s</string>
     <string name="resumen_monto_formato">$%1$s</string>
+    <string name="resumen_cero">$0</string>
+    <string name="error_leer_gastos">No se pudieron leer los gastos: %1$s</string>
 
     <!-- Agregar -->
     <string name="titulo_agregar">Nuevo Gasto</string>

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,13 +12,14 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import java.text.NumberFormat
 import java.util.Locale
 
 class ListaActivity : AppCompatActivity() {
 
     private lateinit var txtResumenMonto: TextView
-    private lateinit var gastos: List<Gasto>
+    private var gastos: List<Gasto> = emptyList()
     private val formatoMoneda = NumberFormat.getIntegerInstance(Locale.forLanguageTag("es-CL"))
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,24 +35,49 @@ class ListaActivity : AppCompatActivity() {
         txtResumenMonto = findViewById(R.id.txtResumenMonto)
         val rvGastos = findViewById<RecyclerView>(R.id.rvGastos)
         rvGastos.layoutManager = LinearLayoutManager(this)
+    }
 
+    override fun onResume() {
+        super.onResume()
         cargarGastos()
     }
 
     fun cargarGastos() {
-        gastos = listOf(
-            Gasto("", getString(R.string.gasto_1_titulo), "Alimentación", 45990, "18 nov"),
-            Gasto("", getString(R.string.gasto_2_titulo), "Transporte", 10000, "17 nov"),
-            Gasto("", getString(R.string.gasto_3_titulo), "Servicios", 29990, "15 nov"),
-            Gasto("", getString(R.string.gasto_4_titulo), "Alimentación", 8510, "14 nov"),
-            Gasto("", getString(R.string.gasto_5_titulo), "Salud", 34000, "12 nov")
-        )
+        val usuario = FirebaseAuth.getInstance().currentUser ?: return
+        val uid = usuario.uid
+        val db = FirebaseFirestore.getInstance()
 
-        val rvGastos = findViewById<RecyclerView>(R.id.rvGastos)
-        rvGastos.adapter = GastoAdapter(gastos) {
-            actualizarResumenMensual()
-        }
-        actualizarResumenMensual()
+        db.collection("usuarios").document(uid).collection("gastos")
+            .orderBy("descripcion")
+            .get()
+            .addOnCompleteListener(this) { resultado ->
+                if (resultado.isSuccessful) {
+                    val listaGastos = mutableListOf<Gasto>()
+                    for (documento in resultado.result) {
+                        val gasto = Gasto(
+                            documento.id,
+                            documento.getString("descripcion") ?: "",
+                            documento.getString("categoria") ?: "",
+                            (documento.getLong("monto") ?: 0L).toInt(),
+                            documento.getString("fecha") ?: "",
+                            documento.getString("nota") ?: ""
+                        )
+                        listaGastos.add(gasto)
+                    }
+                    gastos = listaGastos
+                    val rvGastos = findViewById<RecyclerView>(R.id.rvGastos)
+                    rvGastos.adapter = GastoAdapter(gastos) {
+                        actualizarResumenMensual()
+                    }
+                    actualizarResumenMensual()
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.error_leer_gastos, resultado.exception?.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 
     private fun actualizarResumenMensual() {
