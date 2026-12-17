@@ -7,6 +7,8 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -63,6 +65,12 @@ class GastoAdapter(
                     formatoMoneda.format(gastoActual.monto)
                 )
                 onMontoActualizado()
+
+                val uid = FirebaseAuth.getInstance().currentUser!!.uid
+                val db = FirebaseFirestore.getInstance()
+                db.collection("usuarios").document(uid).collection("gastos")
+                    .document(gastoActual.id)
+                    .update("monto", gastoActual.monto)
             }
         }
 
@@ -71,9 +79,11 @@ class GastoAdapter(
             if (posicionActual != RecyclerView.NO_POSITION) {
                 val gastoActual = gastos[posicionActual]
                 val intent = Intent(contexto, DetalleActivity::class.java).apply {
+                    putExtra("id", gastoActual.id)
                     putExtra("descripcion", gastoActual.descripcion)
                     putExtra("categoria", gastoActual.categoria)
                     putExtra("fecha", gastoActual.fecha)
+                    putExtra("nota", gastoActual.nota)
                     putExtra("monto", gastoActual.monto)
                 }
                 contexto.startActivity(intent)

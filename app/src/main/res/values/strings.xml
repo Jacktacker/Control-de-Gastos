@@ -100,6 +100,10 @@
     <string name="detalle_monto_formato">-$%1$s</string>
     <string name="toast_editando_gasto">Editando gasto: %1$s</string>
     <string name="toast_gasto_eliminado">Gasto eliminado</string>
+    <string name="detalle_fecha_sin_especificar">Sin especificar</string>
+    <string name="detalle_nota_formato">Nota: %1$s</string>
+    <string name="detalle_sin_nota">Sin notas adicionales</string>
+    <string name="error_eliminar_gasto">No se pudo eliminar: %1$s</string>
 
     <!-- IA -->
     <string name="titulo_ia">Asistente IA</string>
