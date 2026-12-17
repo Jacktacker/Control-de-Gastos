@@ -9,6 +9,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.launch
 
 class IAActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,6 +47,55 @@ class IAActivity : AppCompatActivity() {
             return
         }
 
-        txtRespuesta.text = getString(R.string.respuesta_ia_generada, tipoConsulta, consulta)
+        txtRespuesta.text = getString(R.string.ia_leyendo)
+        leerGastos("$tipoConsulta - $consulta")
+    }
+
+    fun leerGastos(peticion: String) {
+        val txtRespuesta = findViewById<TextView>(R.id.txtRespuestaIA)
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val db = FirebaseFirestore.getInstance()
+
+        db.collection("usuarios").document(uid).collection("gastos")
+            .get()
+            .addOnCompleteListener(this) { resultado ->
+                if (resultado.isSuccessful) {
+                    var lista = ""
+                    for (documento in resultado.result) {
+                        val descripcion = documento.getString("descripcion") ?: ""
+                        val categoria = documento.getString("categoria") ?: ""
+                        val monto = (documento.getLong("monto") ?: 0L).toInt()
+                        lista += "- $descripcion ($categoria): $$monto\n"
+                    }
+                    if (lista.isEmpty()) {
+                        txtRespuesta.text = getString(R.string.ia_sin_gastos)
+                    } else {
+                        pedirConsejo(peticion, lista)
+                    }
+                } else {
+                    txtRespuesta.text = getString(
+                        R.string.ia_error,
+                        resultado.exception?.message ?: ""
+                    )
+                }
+            }
+    }
+
+    fun pedirConsejo(peticion: String, lista: String) {
+        val txtRespuesta = findViewById<TextView>(R.id.txtRespuestaIA)
+        txtRespuesta.text = getString(R.string.ia_pensando)
+
+        val modelo = Firebase.ai(backend = GenerativeBackend.googleAI())
+            .generativeModel(getString(R.string.ia_modelo))
+        val instruccion = getString(R.string.ia_instruccion, peticion, lista)
+
+        lifecycleScope.launch {
+            try {
+                val respuesta = modelo.generateContent(instruccion)
+                txtRespuesta.text = respuesta.text ?: getString(R.string.ia_error, "")
+            } catch (e: Exception) {
+                txtRespuesta.text = getString(R.string.ia_error, e.message ?: "")
+            }
+        }
     }
 }
