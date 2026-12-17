@@ -39,11 +39,11 @@ class ListaActivity : AppCompatActivity() {
 
     fun cargarGastos() {
         gastos = listOf(
-            Gasto(getString(R.string.gasto_1_titulo), "Alimentación", 45990, "18 nov"),
-            Gasto(getString(R.string.gasto_2_titulo), "Transporte", 10000, "17 nov"),
-            Gasto(getString(R.string.gasto_3_titulo), "Servicios", 29990, "15 nov"),
-            Gasto(getString(R.string.gasto_4_titulo), "Alimentación", 8510, "14 nov"),
-            Gasto(getString(R.string.gasto_5_titulo), "Salud", 34000, "12 nov")
+            Gasto("", getString(R.string.gasto_1_titulo), "Alimentación", 45990, "18 nov"),
+            Gasto("", getString(R.string.gasto_2_titulo), "Transporte", 10000, "17 nov"),
+            Gasto("", getString(R.string.gasto_3_titulo), "Servicios", 29990, "15 nov"),
+            Gasto("", getString(R.string.gasto_4_titulo), "Alimentación", 8510, "14 nov"),
+            Gasto("", getString(R.string.gasto_5_titulo), "Salud", 34000, "12 nov")
         )
 
         val rvGastos = findViewById<RecyclerView>(R.id.rvGastos)
