@@ -1,5 +1,6 @@
 package com.example.controldegastos
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -11,6 +12,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import java.util.Calendar
+import java.util.Locale
 
 class AgregarActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,6 +29,25 @@ class AgregarActivity : AppCompatActivity() {
 
     fun btnVolverAgregarOnClick(view: View) {
         finish()
+    }
+
+    fun edtFechaOnClick(view: View) {
+        val edtFecha = findViewById<EditText>(R.id.edtFechaAgregar)
+        val calendario = Calendar.getInstance()
+        val anio = calendario.get(Calendar.YEAR)
+        val mes = calendario.get(Calendar.MONTH)
+        val dia = calendario.get(Calendar.DAY_OF_MONTH)
+
+        DatePickerDialog(this, { _, anioSel, mesSel, diaSel ->
+            val fechaFormateada = String.format(
+                Locale.getDefault(),
+                "%02d/%02d/%04d",
+                diaSel,
+                mesSel + 1,
+                anioSel
+            )
+            edtFecha.setText(fechaFormateada)
+        }, anio, mes, dia).show()
     }
 
     fun btnGuardarGastoOnClick(view: View) {
