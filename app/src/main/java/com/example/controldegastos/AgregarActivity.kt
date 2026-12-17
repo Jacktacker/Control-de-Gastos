@@ -9,6 +9,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class AgregarActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,10 +32,14 @@ class AgregarActivity : AppCompatActivity() {
         val edtComercio = findViewById<EditText>(R.id.edtComercioAgregar)
         val edtMonto = findViewById<EditText>(R.id.edtMontoAgregar)
         val spnCategoria = findViewById<Spinner>(R.id.spnCategoriaAgregar)
+        val edtFecha = findViewById<EditText>(R.id.edtFechaAgregar)
+        val edtDescripcion = findViewById<EditText>(R.id.edtDescripcionAgregar)
 
         val descripcion = edtComercio.text.toString().trim()
         val montoTexto = edtMonto.text.toString().trim()
         val categoria = spnCategoria.selectedItem.toString()
+        val fecha = edtFecha.text.toString().trim()
+        val nota = edtDescripcion.text.toString().trim()
 
         if (descripcion.isEmpty()) {
             edtComercio.error = getString(R.string.error_comercio_vacio)
@@ -52,10 +58,29 @@ class AgregarActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(
-            this,
-            getString(R.string.toast_gasto_registrado, categoria, descripcion, monto.toString()),
-            Toast.LENGTH_LONG
-        ).show()
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val datos = hashMapOf(
+            "descripcion" to descripcion,
+            "categoria" to categoria,
+            "monto" to monto,
+            "fecha" to fecha,
+            "nota" to nota
+        )
+
+        val db = FirebaseFirestore.getInstance()
+        db.collection("usuarios").document(uid).collection("gastos")
+            .add(datos)
+            .addOnCompleteListener(this) { resultado ->
+                if (resultado.isSuccessful) {
+                    Toast.makeText(this, getString(R.string.toast_gasto_guardado), Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.error_guardar_gasto, resultado.exception?.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 }
